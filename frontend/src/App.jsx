@@ -79,7 +79,7 @@ function App() {
     formData.append('columnDuration', columnDuration)
 
     try {
-      const response = await fetch('http://localhost:8080/api/encode', {
+      const response = await fetch('https://imageencoder.onrender.com/api/encode', {
         method: 'POST',
         body: formData,
       })
