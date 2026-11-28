@@ -6,25 +6,34 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 	"net/http"
+	"os"
 	"strconv"
 )
 
 func startServer() {
-	http.HandleFunc("/api/test", func(w http.ResponseWriter, r *http.Request) {
+	mux := http.NewServeMux()
+
+	// CORS middleware
+	cors := func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			w.Header().Set("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+
+			if r.Method == http.MethodOptions {
+				w.WriteHeader(http.StatusOK)
+				return
+			}
+
+			next.ServeHTTP(w, r)
+		})
+	}
+
+	mux.HandleFunc("/api/test", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "Image to Sound backend is running!")
 	})
 
-	http.HandleFunc("/api/encode", func(w http.ResponseWriter, r *http.Request) {
-
-		// CORS headers
-		w.Header().Set("Access-Control-Allow-Origin", "http://localhost:5173")
-		w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-
-		if r.Method == http.MethodOptions {
-			w.WriteHeader(http.StatusOK)
-			return
-		}
+	mux.HandleFunc("/api/encode", func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method != http.MethodPost {
 			http.Error(w, "POST method required", http.StatusMethodNotAllowed)
@@ -37,7 +46,6 @@ func startServer() {
 			return
 		}
 
-		// Read configuration values
 		minFrequency, err := strconv.ParseFloat(r.FormValue("minFrequency"), 64)
 		if err != nil {
 			http.Error(w, "Invalid minimum frequency", http.StatusBadRequest)
@@ -84,29 +92,30 @@ func startServer() {
 		fmt.Println("Width:", img.Bounds().Dx())
 		fmt.Println("Height:", img.Bounds().Dy())
 
-		// Convert image into brightness matrix
 		matrix := imageToMatrix(img)
 
 		fmt.Println("Matrix created successfully!")
 
-		// Convert column duration from milliseconds to seconds
 		durationInSeconds := columnDuration / 1000
 
-		// Generate audio using the user configuration
 		audio := testsample(matrix, minFrequency, maxFrequency, durationInSeconds)
 
 		fmt.Println("Audio generated successfully!")
 
-		// Send WAV audio back to the client
 		w.Header().Set("Content-Type", "audio/wav")
 		w.Header().Set("Content-Disposition", "inline; filename=image.wav")
 
 		w.Write(audio)
 	})
 
-	fmt.Println("Server running at http://localhost:8080")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
-	err := http.ListenAndServe(":8080", nil)
+	fmt.Println("Server running on port:", port)
+
+	err := http.ListenAndServe("0.0.0.0:"+port, cors(mux))
 	if err != nil {
 		fmt.Println("Server error:", err)
 	}
