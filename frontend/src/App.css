@@ -1,0 +1,255 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d0d0d;
+  color: #f1f1f1;
+  font-family: 'Inter', sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  max-width: 1000px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 65px 0;
+}
+
+.app h1 {
+  text-align: center;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 0 0 65px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+.input-section,
+.config-section,
+.audio-section {
+  border: 1px solid #303030;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.app h2 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: #999;
+  margin: 0 0 25px;
+}
+
+.upload-box {
+  height: 280px;
+  border: 1px dashed #444;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #141414;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border 0.2s;
+}
+
+.upload-box:hover {
+  border-color: #999;
+}
+
+.upload-placeholder {
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 30px;
+  color: #999;
+}
+
+.upload-placeholder p {
+  font-size: 14px;
+  margin: 12px 0 8px;
+}
+
+.upload-placeholder small {
+  color: #777;
+  font-size: 11px;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.file-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.file-name button {
+  color: #aaa;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 13px;
+}
+
+.config-item:first-of-type {
+  padding-top: 5px;
+}
+
+.config-item:last-child {
+  border-bottom: none;
+}
+
+.config-item span {
+  color: #999;
+}
+
+.config-item strong {
+  color: #eee;
+  font-weight: 500;
+}
+
+/* Configuration inputs */
+.config-item input[type="number"] {
+  width: 105px;
+  height: 38px;
+  padding: 0 10px;
+  background: #141414;
+  color: #f1f1f1;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  outline: none;
+  text-align: right;
+  transition: border-color 0.2s;
+}
+
+.config-item input[type="number"]:focus {
+  border-color: #666;
+}
+
+.config-item input[type="number"]::-webkit-inner-spin-button,
+.config-item input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.3;
+}
+
+/* Audio section */
+.audio-section {
+  margin-top: 35px;
+}
+
+.generate-button {
+  display: block;
+  width: 100%;
+  margin: 0 0 18px;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.play-button {
+  height: 48px;
+  width: 48px;
+  flex-shrink: 0;
+  border: 1px solid #444;
+  background: #1b1b1b;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.audio-track {
+  height: 48px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  color: #777;
+  font-size: 12px;
+}
+
+.download-button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: 1px solid #444;
+  background: #1b1b1b;
+  color: #eee;
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .app {
+    padding: 40px 0;
+  }
+
+  .app h1 {
+    margin-bottom: 40px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .upload-box {
+    height: 220px;
+  }
+
+  .input-section,
+  .config-section,
+  .audio-section {
+    padding: 20px;
+  }
+}
